@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Midnight + royal blue + warm gold, taken from the Deep Institute logo */
+  --color-navy: #0a1a3f;
+  --color-navy-900: #061230;
+  --color-navy-800: #13285c;
+  --color-primary: #1f4fd1;
+  --color-primary-dark: #173da6;
+  --color-academic: #3b82f6;
+  --color-sky: #38bdf8;
+  --color-gold: #f0b43c;
+  --color-gold-light: #ffd27a;
+  --color-gold-soft: #fdf0d5;
+  --color-gold-ink: #8c5e06; /* gold for text on light backgrounds (AA contrast) */
+  --color-cream: #fff8ec;
+  --color-canvas: #f5f8ff;
+  --color-ink: #0f1e3d;
+  --color-muted: #5b6b85;
+  --color-line: #e3e9f5;
+  --color-mist: #eaf1ff;
+
+  --font-sans: 'Plus Jakarta Sans Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display Variable', Georgia, 'Times New Roman', serif;
+
+  --shadow-card: 0 1px 2px rgb(10 26 63 / 0.04), 0 10px 30px -14px rgb(31 79 209 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(10 26 63 / 0.06), 0 24px 50px -20px rgb(31 79 209 / 0.35);
+  --shadow-book: 0 1px 1px rgb(10 26 63 / 0.12), 0 16px 30px -10px rgb(10 26 63 / 0.4);
+  --shadow-glow: 0 10px 30px -8px rgb(31 79 209 / 0.55);
+  --shadow-glow-gold: 0 10px 30px -8px rgb(240 180 60 / 0.55);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem; /* sticky header height */
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-gold-soft);
+    color: var(--color-navy);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-academic);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
+  img {
+    @apply select-none;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-20 md:py-28;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-bold tracking-[0.2em] text-primary uppercase;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-[3px] w-8 rounded-full bg-gradient-to-r from-gold to-gold-light;
+  }
+  .heading-display {
+    @apply font-display font-semibold tracking-[-0.01em] text-navy;
+  }
+  /* Consistent, gentle treatment for the institute's original 2018 photographs */
+  .photo {
+    filter: saturate(1.05) contrast(1.05);
+  }
+  /* Deep midnight backdrop with soft brand-coloured light */
+  .bg-hero {
+    background-color: var(--color-navy-900);
+    background-image:
+      radial-gradient(60rem 36rem at 85% 10%, rgb(31 79 209 / 0.55), transparent 60%),
+      radial-gradient(40rem 28rem at 5% 95%, rgb(56 189 248 / 0.16), transparent 60%),
+      radial-gradient(30rem 20rem at 55% 105%, rgb(240 180 60 / 0.14), transparent 60%),
+      linear-gradient(180deg, #071536 0%, #0a1a3f 100%);
+  }
+  .bg-deep {
+    background-color: var(--color-navy);
+    background-image:
+      radial-gradient(50rem 30rem at 100% 0%, rgb(31 79 209 / 0.45), transparent 60%),
+      radial-gradient(36rem 24rem at 0% 100%, rgb(240 180 60 / 0.1), transparent 60%);
+  }
+  .bg-tint {
+    background-image: linear-gradient(180deg, #f5f8ff 0%, #eef3ff 100%);
+  }
+  .text-gradient-gold {
+    background: linear-gradient(100deg, #ffe29a 0%, #f0b43c 45%, #e0892a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .icon-tile {
+    background: linear-gradient(135deg, var(--color-academic), var(--color-primary-dark));
+    color: white;
+    box-shadow: 0 8px 18px -8px rgb(31 79 209 / 0.6);
+  }
+  .grid-lines-dark {
+    background-image: linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .hairline-grid {
+    background-image: linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

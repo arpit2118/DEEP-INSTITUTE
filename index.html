@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deep Institute Greater Noida | Coaching Classes for Classes 7–12</title>
+    <meta
+      name="description"
+      content="Explore Deep Institute, established in 2009 in Greater Noida. Discover academic coaching programmes, subject learning, educational resources and admission enquiries."
+    />
+    <meta name="theme-color" content="#10243B" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!--
+      Canonical URL: add once the production domain is confirmed, e.g.
+      <link rel="canonical" href="https://deepinstitutenoida.com/" />
+      Open Graph og:url / og:image should then be made absolute with the same domain.
+    -->
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Deep Institute" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Deep Institute Greater Noida | Coaching Classes for Classes 7–12" />
+    <meta
+      property="og:description"
+      content="Established in 2009 in Greater Noida. Academic coaching for Classes 7–12, the Deep Mathematics and Deep Science publications, and admission enquiries."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Factual organisation data only: no ratings, reviews or unverified claims. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "Deep Institute",
+        "slogan": "Where Dedication Meets Success",
+        "foundingDate": "2009",
+        "email": "deepinstitutenoida@gmail.com",
+        "telephone": ["+91-120-4267665", "+91-9999323310"],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2nd Floor, Dharam Plaza, Sector 1, Bisrakh Jalalpur",
+          "addressLocality": "Greater Noida",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "201318",
+          "addressCountry": "IN"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p style="padding:1rem;font-family:sans-serif">
+        Deep Institute, 2nd Floor, Dharam Plaza, Sector 1, Bisrakh Jalalpur, Greater Noida 201318.
+        Phone 0120 4267665 · Mobile 9999323310 · deepinstitutenoida@gmail.com
+      </p>
+    </noscript>
+
+    <!--
+      Static copy of the enquiry form so Netlify Forms can detect it at deploy time.
+      Field names must match src/components/EnquiryForm.tsx. Hidden from users.
+    -->
+    <form name="enquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="tel" name="phone" />
+      <input type="text" name="studentClass" />
+      <input type="text" name="programme" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
